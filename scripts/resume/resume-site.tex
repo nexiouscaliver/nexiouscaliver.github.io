@@ -1,0 +1,202 @@
+% Shahil Kadia - resume, site edition (no phone number). Build: tectonic resume-site.tex
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=0.5in]{geometry}
+\usepackage{fontspec}
+% Arial: same Helvetica metrics, and (unlike every macOS Helvetica face, measured 2026-10-12 with
+% pdftotext) no fi/fl/ff ligature glyphs under XeTeX, so the PDF text layer stays pure ASCII for
+% ATS keyword matching (research/31 checklist item A2, and Arial is one of that doc's sanctioned fonts)
+\setmainfont{Arial}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[colorlinks=true, urlcolor=navy, linkcolor=navy,
+  pdftitle={Shahil Kadia - AI System Architect - Resume},
+  pdfauthor={Shahil Kadia},
+  pdfsubject={Resume - AI/LLM Engineer},
+  pdfkeywords={AI Engineer, OpenTofu, k6, Graviton, Linux, systemd, Alibaba Cloud, C++, Java, LLM, RAG, vLLM, multi-agent, FastAPI, Python, TypeScript, Rust, AWS, ECS Fargate, Terraform, WAF, DR, CI/CD, GitLab, pgvector, FinOps, AppSec, WebSockets}]{hyperref}
+
+\definecolor{navy}{HTML}{1F4E78}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=9000
+\exhyphenpenalty=9000
+\sloppy
+\linespread{1.12}
+
+\titleformat{\section}{\bfseries\large\color{navy}}{}{0pt}{}[{\color{navy}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\setlist[itemize]{leftmargin=1.0em, itemsep=3pt, parsep=0pt, topsep=0pt, label=\textbullet}
+
+\newcommand{\tld}{\textasciitilde{}}% plain ASCII tilde, no math mode
+\newcommand{\dates}[1]{\hfill {\bfseries #1}}
+
+\begin{document}
+
+% --- Header ----------------------------------------------------------------------
+\begin{center}
+  {\LARGE\bfseries SHAHIL KADIA}\\[3pt]
+  Surat, India |
+  \href{mailto:shahilkadia@gmail.com}{shahilkadia@gmail.com} |
+  \href{https://linkedin.com/in/shahil-kadia}{linkedin.com/in/shahil-kadia} |
+  \href{https://github.com/nexiouscaliver}{github.com/nexiouscaliver}
+\end{center}
+
+% --- Summary ---------------------------------------------------------------------
+\section*{SUMMARY}
+AI System Architect (Consultant) at RegenAI, building LLM products and the AWS platform under them:
+retrieval-augmented generation (RAG), security for AI-written code in a multi-tenant SaaS, infrastructure as
+code, and CI. Earlier: GPU inference and multi-model routing. Outside work, I ship open-source tools in Rust,
+Python and TypeScript.
+
+% --- Experience ------------------------------------------------------------------
+\section*{PROFESSIONAL EXPERIENCE}
+
+{\bfseries RegenAI} (Remote) \dates{Jan 2025 - Present}\\[1pt]
+{\small AI products for public-sector clients and a multi-tenant SaaS (FastAPI, React/TypeScript, AWS ECS Fargate)}
+\medskip
+
+{\bfseries AI System Architect (Consultant)} \dates{Aug 2026 - Present}
+\begin{itemize}
+  \item Led security hardening of AI-generated code: an internal review traced 5 remote code execution
+  (RCE) paths, and a context-aware escaper closed all of them, verified with 541 payloads and fuzzing.
+  \item Made LLM tool arguments untrusted by design (server-pinned identity, human approval for writes,
+  per-run budgets) and cut a 63s regex check to 9 ms. 41,043 tests, zero regressions.
+  \item Built production AWS infrastructure for a new product as code (OpenTofu, ECS Fargate, RDS, WAF),
+  sized with 12 k6 load runs, then moved it to Graviton (ARM64) at a 44\% lower vCPU price.
+  \item Cut CI p90 queue wait from 4.75-7 hours to under 20 minutes across 7,840 jobs a week: brought up a
+  Debian runner server split into 4 systemd lanes, merged-results pipelines, a Go console for every wait.
+  \item Designed disaster recovery (DR) as code with Multi-AZ, a cross-region replica, and split-brain
+  fencing. The replica passed a 168/168-hour soak with zero breaches and 92s lag.
+  \item Moved the production web application firewall (WAF) to block mode after classifying
+  \textbf{462,901} requests, rollback ready. Cut CloudWatch series \textbf{\tld{}94\%} and alarm cost \textbf{\tld{}72x}.
+\end{itemize}
+
+\medskip
+{\bfseries AI Developer Intern} \dates{Jan 2025 - Jul 2026}
+\begin{itemize}
+  \item Built a bilingual Arabic-English RAG stack for a public-sector client: pgvector hybrid search,
+  semantic chunking, per-tenant vector tables, and cross-lingual re-querying for document QA.
+  \item Ended a recurring WebSocket outage by moving authentication into RFC 6455 subprotocol bearer
+  tokens with a backend-first rollout, which also cleared the way for WAF block mode.
+  \item Created a GitHub App verification ladder for AI-opened pull requests (draft, verify, then
+  promote or discard, infra vs code faults classified), so a PR reaching production has already
+  built green.
+  \item Operated vLLM FP8 MoE serving at 92k-token context, co-serving four models on one self-managed
+  8x L20 Alibaba Cloud GPU server, and settled FP8-vs-AWQ with benchmarks: TTFT/ITL (time to first token, inter-token
+  latency) P50-P99 with bootstrap intervals and 10,000-request throughput tests.
+  \item Routed across 11 model classes (self-hosted GLM via a custom provider) and built a
+  hybrid thinking router whose bilingual complexity classifier decides per request when to think,
+  so paid reasoning only runs on complex queries.
+\end{itemize}
+
+% --- Projects --------------------------------------------------------------------
+% Guards sized to FULL block heights (header plus all bullets) so no project entry ever splits
+% (R39). heading+rule(2) + voxbar hdr(1) + 3x2-line bullets(6) = 9-11 baselines. Whole-block guards below.
+\needspace{13\baselineskip}
+\section*{TECHNICAL PROJECTS}
+
+\needspace{8\baselineskip}{\bfseries VoxBar}: privacy-first macOS dictation, Rust/Tauri (open-source fork extended) |
+\href{https://github.com/nexiouscaliver/voxbar}{github.com/nexiouscaliver/voxbar}
+\begin{itemize}
+  \item Extended an open-source dictation engine into a product line through v1.6.9 (27 releases),
+  spanning local-LLM post-processing and a LAN TLS phone companion, with 29 verified modules
+  behind release gates.
+  \item Shipped on-device transcript polish: GGUF inference in an isolated worker,
+  grammar-constrained structured outputs (JSON), \mbox{sha256-pinned} models. An exclusive-swap
+  state machine keeps voice model and LLM from sharing RAM.
+  \item Delivered nineteen releases in five days (\tld{}4/day peak), each byte-verified by
+  thirteen gates and a 944-function suite. Largest cycle: 9h41m, forty-nine subagents,
+  \tld{}625M tokens, unattended. Used daily by a small group of early users.
+\end{itemize}
+
+\bigskip
+\needspace{8\baselineskip}{\bfseries OmniForge}: self-hosted MR review and merge automation (Claude Code plugin + MCP) |
+19 releases
+\begin{itemize}
+  \item Designed a 23-tool Model Context Protocol (MCP) server for the merge-request
+  lifecycle (gather, isolate, review, adjudicate, approve).
+  \item Put three review agents with non-overlapping lenses (process, architecture, security) in
+  isolated worktrees behind a fail-closed merge gate: no unpinned approvals, no unresolved
+  threads, approval bound to the checked head commit.
+  \item In production at RegenAI, holding median code-review turnaround at 26 minutes across a
+  7-wave campaign.
+\end{itemize}
+
+\bigskip
+\needspace{8\baselineskip}{\bfseries mission-control}: multi-session agent-program orchestration | 14 releases in 3 weeks
+\begin{itemize}
+  \item Built the controller that runs multi-week agent programs: waves and lanes,
+  build-parallel/enable-serial ordering, parallelism capped by available resources, with agents doing the implementation.
+  \item Made reality checks the default for agent programs: every claim is checked against machine
+  records and live state, and a blocked agent reports the block instead of improvising. Six
+  agent-runtime defects became standing conventions.
+  \item Validated a nightly knowledge-vault consolidation by holdout evaluation (51 of 51,
+  all 16 negatives rejected) before unattended runs. A global lease guard now caps fleets after
+  OOM incidents (peak RSS \tld{}1.5GB to 580MB).
+\end{itemize}
+
+\bigskip
+\needspace{6\baselineskip}{\bfseries CC-on-Slack}: drive Claude Code sessions from a Slack DM (TypeScript) |
+\href{https://github.com/nexiouscaliver/CC-on-Slack}{github.com/nexiouscaliver/CC-on-Slack}
+\begin{itemize}
+  \item Wrote a dependency-free bridge over Slack Socket Mode that wakes only the session a
+  message is addressed to and answers in its thread, with no polling.
+  \item Released 10 versions in two days (v0.5.2) with live checklist cards, file transfer, and
+  sender access control, covered by 20 test files.
+\end{itemize}
+
+\bigskip
+\needspace{4\baselineskip}{\bfseries AmiScheduler}: university venue booking (Flask, PostgreSQL) |
+\href{https://github.com/nexiouscaliver/amity-booking-portal}{github.com/nexiouscaliver/amity-booking-portal}
+\begin{itemize}
+  \item Ran bookings for 15 venue halls (35+ faculty daily, 200+ a month) on the university
+  intranet with no downtime. Recognized by the Vice Chancellor.
+\end{itemize}
+
+\medskip
+\needspace{3\baselineskip}{\bfseries secret-text}: layered text cipher library (Python) |
+\href{https://github.com/nexiouscaliver/secret-text}{github.com/nexiouscaliver/secret-text}
+\begin{itemize}
+  \item Stacked substitution, position shuffling, and serial key remapping over Fernet (AES), with
+  encrypted file vaults and SHA-256 integrity checks.
+\end{itemize}
+
+\medskip
+\textbf{Open Source:} 6 merged third-party PRs. Fixed orphan tool calls that broke AgentScope
+sessions, migrated mem0 examples to the v3 filters API, made the Dify db.session explicit, fixed a
+CAMEL MCPToolkit connection bug, extended the pyWhat IPv6 regex to hex, and corrected zimfarm
+dashboard sizing.
+
+% --- Skills ----------------------------------------------------------------------
+\section*{TECHNICAL SKILLS}
+\begin{itemize}
+  \item \textbf{AI/LLM \& ML:} Multi-agent orchestration (Agno), MCP servers, Claude Code plugins, LLM tool calling
+  (OpenAI, Anthropic, GLM, DeepSeek), prompt caching, pgvector, vLLM, PyTorch, TensorFlow, scikit-learn
+  \item \textbf{Languages \& Frontend:} Python (2 yrs daily production), TypeScript/JavaScript, Rust (shipped
+  product), Go, C, C++ (Arduino and Raspberry Pi builds), Java, SQL, Bash, React / Vite, Tauri, Astro
+  \item \textbf{Backend:} FastAPI, production-scale WebSocket reliability
+  (custom gunicorn worker, subprotocol auth), SQLAlchemy 2 / Alembic, PostgreSQL, MongoDB,
+  Redis/Valkey, Stripe, Auth0
+  \item \textbf{Cloud \& IaC (infrastructure as code):} AWS (ECS Fargate, Graviton, SQS, EventBridge, Lambda, RDS),
+  Alibaba Cloud GPU, Terraform / OpenTofu, GitLab CI/CD, GitHub Actions, Docker Compose, CloudWatch, k6
+  \item \textbf{Linux \& Systems:} Debian / Ubuntu administration on bare-metal and standalone servers, systemd
+  services and hardening, Nginx, SSL/TLS, SSH, self-hosted CI runner fleet (Linux, macOS, Windows WSL),
+  GPU server operations
+  \item \textbf{Security \& Observability:} AppSec (SSRF / XSS / RCE), prompt-injection defense, SOC 2 readiness
+  (SAST, dependency scans), Sentry (self-hosted), Langfuse tracing, OpenTelemetry / Prometheus, pytest at 41k scale
+\end{itemize}
+
+% --- Education -------------------------------------------------------------------
+\section*{EDUCATION \& CERTIFICATIONS}
+\textbf{B.Tech, Computer Science \& Engineering}, Amity University Mumbai \dates{2022 - 2026}\\
+CGPA 9.20/10, First Class with Distinction, all 8 semesters, no failed courses\\[2pt]
+\textbf{Certifications:} AWS Academy Graduate, Cloud Developing (Dec 2024), Google Foundations of
+Cybersecurity (Dec 2024), NPTEL Cyber Security and Privacy, Elite (IIT Madras, 2023)\\[2pt]
+\textbf{Early recognition:} GDSC CyberSecurity Lead (50+ students), AUMCTF 2023 moderator (200+
+competitors), Smart India Hackathon state qualifier
+
+\end{document}
