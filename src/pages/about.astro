@@ -1,53 +1,164 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE } from '../site';
+import { getCollection } from 'astro:content';
+import { getSite, href } from '../site';
+
+const SITE = await getSite();
+const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const education = (await getCollection('education')).sort((a, b) => a.data.order - b.data.order);
 
 const stack = [
-  'Rust',
-  'TypeScript',
-  'Python',
-  'Swift',
-  'Astro',
-  'PostgreSQL',
+  { group: 'Languages', items: ['Python', 'TypeScript', 'Rust', 'Go', 'C', 'C++', 'Java', 'SQL'] },
+  { group: 'AI systems', items: ['vLLM', 'pgvector', 'Agno', 'MCP servers', 'Langfuse', 'prompt caching'] },
+  { group: 'Backend', items: ['FastAPI', 'PostgreSQL', 'MongoDB', 'Redis', 'WebSockets', 'Auth0'] },
+  { group: 'Cloud', items: ['AWS ECS Fargate', 'Graviton', 'Alibaba Cloud GPU', 'Terraform', 'OpenTofu', 'GitLab CI/CD', 'k6', 'Sentry'] },
+  { group: 'Systems', items: ['Debian', 'Ubuntu', 'systemd', 'Nginx', 'bare-metal servers', 'self-hosted CI runners', 'Arduino', 'Raspberry Pi'] },
+  { group: 'Product', items: ['React', 'Tauri', 'Astro'] },
 ];
+
+const fmt = (v: string) => {
+  const [y, m] = v.split('-');
+  return `${new Date(Number(y), Number(m) - 1).toLocaleString('en-US', { month: 'short' })} ${y}`;
+};
+const span = (start: string, end: string | null) => `${fmt(start)} to ${end ? fmt(end) : 'now'}`;
 ---
 
 <Layout
   title={`About | ${SITE.name}`}
-  description="Placeholder description for the about page. The content lane rewrites it."
+  description="Shahil Kadia's background: AI System Architect (consultant) at RegenAI since August 2026, AI Developer Intern before that, and a B.Tech in Computer Science from Amity University Mumbai."
   ogType="profile"
 >
   <header>
     <p class="kicker">About</p>
     <h1 class="page-title">{SITE.name}</h1>
+    <p class="page-intro">
+      I work where LLMs meet production software, and on the platform that has
+      to carry them.
+    </p>
   </header>
 
-  <div class="prose">
+  <div class="prose reveal">
     <p>
-      I am a systems engineer who likes problems where correctness is not optional: tools people
-      depend on, pipelines that must not stall, interfaces that have to tell the truth.
+      Since August 2026 I have been the AI System Architect (consultant) at
+      RegenAI, working remotely from Surat, India. Before that I shipped AI
+      features there as an AI Developer Intern from January 2025. The work runs
+      from agent safety and prompt-injection defense to retrieval and GPU
+      inference, and on to the platform half: infrastructure as code, disaster
+      recovery, edge security, and CI.
     </p>
-    <p class="muted">
-      This bio is placeholder copy. The content lane replaces it from the verified dossier, along
-      with the tool list below.
+    <p>
+      The through-line is making LLMs safe to lean on: treating what a model
+      writes or asks for as untrusted until something has checked it, and
+      keeping a person in the loop wherever a mistake would be expensive. The
+      security fixes listed below came out of our own internal reviews, and
+      each was closed and verified before release. Outside
+      work it has meant a dictation app whose speech never leaves the machine,
+      and agent tooling that verifies its own claims before reporting them.
     </p>
+  </div>
 
-    <h2>Tools I reach for</h2>
-    <ul class="chips">
-      {stack.map((item) => <li>{item}</li>)}
-    </ul>
-
-    <h2>Elsewhere</h2>
-    <ul class="link-list">
+  <section class="reveal" aria-labelledby="experience">
+    <div class="section-head">
+      <h2 id="experience">Experience</h2>
+    </div>
+    <ol class="timeline">
       {
-        SITE.sameAs.map((link) => (
+        experience.map((job) => (
           <li>
-            <a href={link} rel="me">
-              {new URL(link).hostname.replace('www.', '')}
-            </a>
+            <span class="when">
+              {span(job.data.start, job.data.end)}
+              <br />
+              {job.data.location}
+            </span>
+            <div>
+              <h3>
+                {job.data.role}, {job.data.org}
+              </h3>
+              <p>{job.data.summary}</p>
+              <ul>
+                {job.data.highlights.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            </div>
           </li>
         ))
       }
-    </ul>
-  </div>
+    </ol>
+  </section>
+
+  <section class="reveal" aria-labelledby="education">
+    <div class="section-head">
+      <h2 id="education">Education</h2>
+    </div>
+    <ol class="timeline">
+      {
+        education.map((entry) => (
+          <li>
+            <span class="when">
+              {entry.data.start.includes('-')
+                ? entry.data.start === entry.data.end
+                  ? fmt(entry.data.start)
+                  : span(entry.data.start, entry.data.end)
+                : `${entry.data.start} to ${entry.data.end}`}
+            </span>
+            <div>
+              <h3>
+                {entry.data.credential}, {entry.data.field}
+              </h3>
+              <p>
+                {entry.data.institution}
+                {entry.data.score && ` · ${entry.data.score}`}
+              </p>
+              {entry.data.notes.length > 0 && (
+                <ul>
+                  {entry.data.notes.map((note) => (
+                    <li>{note}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="reveal" aria-labelledby="tools">
+    <div class="section-head">
+      <h2 id="tools">Tools I reach for</h2>
+    </div>
+    <dl class="stack-grid">
+      {
+        stack.map((row) => (
+          <div>
+            <dt>{row.group}</dt>
+            <dd>
+              <ul class="chips">
+                {row.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="reveal" aria-labelledby="elsewhere">
+    <div class="section-head">
+      <h2 id="elsewhere">Elsewhere</h2>
+    </div>
+    <div class="cta-row">
+      <a class="button button-primary" href={href(SITE.resume)}>Resume (PDF)</a>
+      {
+        SITE.links.map((link) => (
+          <a class="button" href={link} rel="me">
+            {new URL(link).hostname.replace('www.', '')}
+          </a>
+        ))
+      }
+    </div>
+  </section>
 </Layout>
