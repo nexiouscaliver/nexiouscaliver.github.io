@@ -93,6 +93,20 @@ export const showcase: Record<ShowcaseCategory, ShowcaseEntry[]> = {
 
   tooling: [
     {
+      name: 'CC-on-Slack',
+      description:
+        'Drive Claude Code sessions from a Slack DM: each message wakes only the session it is addressed to and the answer comes back in the thread. Socket Mode, no polling, no dependencies.',
+      tags: ['TypeScript', 'Slack'],
+      link: 'https://github.com/nexiouscaliver/CC-on-Slack',
+    },
+    {
+      name: 'basic-memory-consolidation',
+      description:
+        'Scheduled read-only pipeline that turns coding-agent session transcripts into reviewed notes in a knowledge vault. Extraction cannot write, a person approves every note, and 86 tests guard the boundary.',
+      tags: ['Python', 'agents'],
+      link: 'https://github.com/nexiouscaliver/basic-memory-consolidation',
+    },
+    {
       name: 'tugline',
       description:
         'Push notifications and phone replies for coding-agent sessions over ntfy: zero-dependency Python CLI and daemon with a loopback web console, spooling, retry, and approve or deny buttons.',
@@ -120,27 +134,6 @@ export const showcase: Record<ShowcaseCategory, ShowcaseEntry[]> = {
       tags: ['Python', 'Flask', 'Celery', 'Next.js'],
       link: 'https://github.com/nexiouscaliver/password-cracker-automation',
     },
-    {
-      name: 'amizone-faculty-feedback-bot',
-      description:
-        'PyAutoGUI desktop automation that fills and submits faculty feedback forms on the student portal, in Windows and Linux variants.',
-      tags: ['Python', 'PyAutoGUI'],
-      link: 'https://github.com/nexiouscaliver/amizone-faculty-feedback-bot',
-    },
-    {
-      name: 'amity-website',
-      description:
-        'Python scripts that build and verify research publication pages for two university institutes, generating HTML tables from CSV and Excel data.',
-      tags: ['Python', 'BeautifulSoup'],
-      link: 'https://github.com/nexiouscaliver/amity-website',
-    },
-    {
-      name: 'dbscript',
-      description:
-        'Small collection of SQLite user management scripts in Python: table creation, hashed user creation and lookup, with SQL logging.',
-      tags: ['Python', 'SQLite'],
-      link: 'https://github.com/nexiouscaliver/dbscript',
-    },
   ],
 
   experiment: [
@@ -164,34 +157,6 @@ export const showcase: Record<ShowcaseCategory, ShowcaseEntry[]> = {
         'Naive Bayes spam classifier trained on the UCI SMS Spam Collection, with TF-IDF text cleaning and a Streamlit demo loading the pickled model.',
       tags: ['Python', 'Streamlit', 'NLTK'],
       link: 'https://github.com/nexiouscaliver/spam-sms-classifier',
-    },
-    {
-      name: 'cat-dog-image-classifier',
-      description:
-        'CNN image classifier separating cats from dogs, trained on the Kaggle dataset with TensorFlow and Keras in a Colab notebook.',
-      tags: ['TensorFlow', 'Keras', 'Jupyter'],
-      link: 'https://github.com/nexiouscaliver/cat-dog-image-classifier',
-    },
-    {
-      name: 'cybersec-backdoor',
-      description:
-        'Security coursework demonstrating how a reverse shell backdoor can hide behind an innocent-looking number guessing game.',
-      tags: ['Python', 'sockets'],
-      link: 'https://github.com/nexiouscaliver/cybersec-backdoor',
-    },
-    {
-      name: 'cybersec-keylogger',
-      description:
-        'Security coursework implementing a keystroke logger that batches captured input and emails it over SMTP, credentials entered at runtime.',
-      tags: ['Python', 'pynput'],
-      link: 'https://github.com/nexiouscaliver/cybersec-keylogger',
-    },
-    {
-      name: 'cybersec-ransomware',
-      description:
-        'Security coursework pair of Fernet encryptor and decryptor scripts for studying directory-walking cryptography, execution blocks left commented out.',
-      tags: ['Python', 'cryptography'],
-      link: 'https://github.com/nexiouscaliver/cybersec-ransomware',
     },
   ],
 
@@ -230,14 +195,14 @@ export const showcase: Record<ShowcaseCategory, ShowcaseEntry[]> = {
     {
       name: 'agno',
       description:
-        'Two upstream changes proposed: the A2A client migrated to the official a2a-sdk, and telemetry submission made non-blocking with a configurable timeout.',
+        'Telemetry submission made non-blocking with a configurable timeout, proposed upstream and open.',
       tags: ['Python', 'a2a'],
       link: 'https://github.com/nexiouscaliver/agno',
     },
     {
       name: 'agentscope',
       description:
-        'Session recovery fix proposed upstream: orphan tool calls closed with a synthesized interrupted result, so a mid-stream failure cannot brick the next run.',
+        'Upstream fix merged: orphan tool calls are closed with a synthesized interrupted result, so a mid-stream failure no longer breaks the next run.',
       tags: ['Python', 'agents'],
       link: 'https://github.com/nexiouscaliver/agentscope',
     },
@@ -286,6 +251,13 @@ export interface Contribution {
 
 export const contributions: { merged: Contribution[]; open: Contribution[] } = {
   merged: [
+    {
+      repo: 'agentscope-ai/agentscope',
+      title: 'fix(agent): prevent orphan tool_calls from bricking sessions',
+      state: 'merged',
+      when: 'merged Dec 2026',
+      url: 'https://github.com/agentscope-ai/agentscope/pull/1905',
+    },
     {
       repo: 'bee-san/pyWhat',
       title: 'fix: update IPv6 regex to support hexadecimal characters',
@@ -338,20 +310,6 @@ export const contributions: { merged: Contribution[]; open: Contribution[] } = {
       url: 'https://github.com/camel-ai/camel/pull/4165',
     },
     {
-      repo: 'agentscope-ai/agentscope',
-      title: 'fix(agent): prevent orphan tool_calls from bricking sessions',
-      state: 'open',
-      when: 'open since Aug 2026',
-      url: 'https://github.com/agentscope-ai/agentscope/pull/1905',
-    },
-    {
-      repo: 'agno-agi/agno',
-      title: '[refactor] Migrate A2A client to official a2a-sdk',
-      state: 'open',
-      when: 'open since Aug 2026',
-      url: 'https://github.com/agno-agi/agno/pull/6246',
-    },
-    {
       repo: 'openzim/zimfarm',
       title: 'Display tags on recipes list page',
       state: 'open',
@@ -364,13 +322,6 @@ export const contributions: { merged: Contribution[]; open: Contribution[] } = {
       state: 'open',
       when: 'open since Jun 2026',
       url: 'https://github.com/agno-agi/agno/pull/6239',
-    },
-    {
-      repo: 'GDSC-AUM/Git-ting-Started',
-      title: 'Added new data for Shahil N. Kadia.',
-      state: 'open',
-      when: 'open since Oct 2022',
-      url: 'https://github.com/GDSC-AUM/Git-ting-Started/pull/7',
     },
   ],
 };

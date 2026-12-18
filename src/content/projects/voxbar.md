@@ -30,4 +30,5 @@ per language, including Arabic, German, Japanese, and Chinese.
 The discipline is in the shipping. Nineteen releases went out in five days, up
 to four a day at the peak, and every one was byte-verified through a 13-gate
 battery and a 944-function test suite before it went out the door. A small
-group of daily early users dictates with it today.
+group of daily early users dictates with it today, and the line has since reached
+v1.6.9 across 27 releases.

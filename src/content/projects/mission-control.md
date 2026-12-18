@@ -1,7 +1,7 @@
 ---
 title: mission-control
 summary: >-
-  A controller for long-running agent engineering programmes: waves and lanes,
+  A controller for long-running agent engineering programs: waves and lanes,
   verification against machine records, and honest blocked states.
 role: Author
 year: "2026"
@@ -11,7 +11,7 @@ order: 2
 repo: https://github.com/nexiouscaliver/mission-control
 ---
 
-When you hand big engineering programmes to AI agents, the failure mode is
+When you hand big engineering programs to AI agents, the failure mode is
 usually not a bad edit. It is drift: work that claims to be done but is not,
 context that decays over weeks, five agents stepping on the same tree.
 mission-control is the controller I built to keep that from happening.
