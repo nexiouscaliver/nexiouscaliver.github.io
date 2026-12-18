@@ -123,7 +123,7 @@ const linkLabel = (url: string) => {
       chrome && (
         <header class="site-header">
       <div class="bar">
-        <a class="wordmark" href={href('/')}><strong>&gt;_</strong> {SITE.name}</a>
+        <a class="wordmark" href={href('/')}>{SITE.name}<span class="dot" aria-hidden="true">.</span></a>
         <nav class="site-nav" aria-label="Primary">
           {
             nav.map((item) => (

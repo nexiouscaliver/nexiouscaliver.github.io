@@ -6,11 +6,11 @@
     <style>
       /* Tokens mirror src/styles/global.css (dark theme). Keep in sync. */
       :root {
-        --bg: #121412;
-        --text: #e9e7e0;
-        --text-muted: #a2a69e;
-        --accent: #e0a458;
-        --line: #2a2e2a;
+        --bg: #171310;
+        --text: #ede5d8;
+        --text-muted: #a89d8d;
+        --accent: #e08a4f;
+        --line: #2d2620;
         --font-serif: 'Charter', 'Bitstream Charter', 'Iowan Old Style', 'Sitka Text', Georgia, serif;
         --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
@@ -35,29 +35,31 @@
         padding: 64px 84px;
       }
       .mark {
-        font-family: var(--font-mono);
+        font-family: var(--font-serif);
+        font-weight: 600;
+        font-size: 34px;
+        letter-spacing: -0.01em;
+      }
+      .dot {
         color: var(--accent);
-        font-size: 30px;
-        letter-spacing: 0.04em;
       }
       .main {
-        max-width: 900px;
+        max-width: 1040px;
       }
       .name {
         font-family: var(--font-serif);
         font-weight: 400;
-        font-size: 104px;
+        font-size: 84px;
         line-height: 1.04;
         letter-spacing: -0.01em;
         margin: 0;
       }
       .role {
-        font-family: var(--font-mono);
-        font-size: 30px;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 40px;
         color: var(--accent);
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        margin: 28px 0 0;
+        margin: 24px 0 0;
       }
       .foot {
         display: flex;
@@ -75,14 +77,14 @@
     </style>
   </head>
   <body>
-    <div class="mark">&gt;_</div>
+    <div class="mark">Shahil Kadia<span class="dot">.</span></div>
     <div class="main">
-      <h1 class="name">Shahil Kadia</h1>
+      <h1 class="name">I build AI systems, and the platforms they run on.</h1>
       <p class="role">AI System Architect</p>
     </div>
     <div class="foot">
       <span class="domain">shahilkadia.me</span>
-      <span>AI systems that hold up in production</span>
+      <span>Surat, India</span>
     </div>
   </body>
 </html>
