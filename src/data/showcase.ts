@@ -33,7 +33,7 @@ export const showcase: Record<ShowcaseCategory, ShowcaseEntry[]> = {
     {
       name: 'basic-memory-consolidation',
       description:
-        'Scheduled read-only pipeline that turns coding-agent session transcripts into reviewed notes in a knowledge vault. Extraction cannot write, a person approves every note, and 86 tests guard the boundary.',
+        'Scheduled pipeline that turns coding-agent session transcripts into notes in a knowledge vault. Extraction is read-only, a reviewer model decides what lands, and a guard checks every write.',
       tags: ['Python', 'agents'],
       link: 'https://github.com/nexiouscaliver/basic-memory-consolidation',
     },
