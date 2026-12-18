@@ -3,6 +3,7 @@ title: AmiScheduler
 summary: >-
   A university venue-booking platform built during my degree: 15 halls, 200+
   bookings a month, automated approval workflows. Flask and PostgreSQL.
+highlight: "15 halls · 200+ bookings a month · adopted by the university"
 role: Coursework project, later a core operations tool
 year: "2024"
 status: archived

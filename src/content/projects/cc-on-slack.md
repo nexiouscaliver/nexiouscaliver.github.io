@@ -3,6 +3,7 @@ title: CC-on-Slack
 summary: >-
   Drive Claude Code sessions from a Slack DM. Each message wakes only the
   session it is addressed to, and the answer comes back in the thread.
+highlight: "v0.5.2 · 10 releases in 2 days · zero dependencies"
 role: Author
 year: "2026"
 status: live

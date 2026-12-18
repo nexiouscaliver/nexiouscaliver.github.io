@@ -41,6 +41,11 @@
   --space-3xl: 7rem;
 
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+  /* Motion: one easing curve and two durations for the whole site. */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 160ms;
+  --dur-slow: 320ms;
   --measure: 42rem;
   --wide: 64rem;
 }
@@ -126,7 +131,14 @@ a {
 --------------------------------------------------------------------------- */
 
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+  backdrop-filter: saturate(140%) blur(12px);
+  view-transition-name: site-header;
 }
 
 .site-header .bar {
@@ -163,12 +175,18 @@ a {
   text-decoration: none;
   color: var(--text-muted);
   letter-spacing: 0.04em;
+  padding-bottom: 2px;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat;
+  transition: color var(--dur) var(--ease), background-size var(--dur-slow) var(--ease);
+}
+
+.site-nav a:hover {
+  background-size: 100% 1px;
 }
 
 .site-nav a[aria-current='page'] {
   color: var(--text);
-  border-bottom: 1px solid var(--accent);
-  padding-bottom: 2px;
+  background-size: 100% 1px;
 }
 
 .site-nav a:hover {
@@ -225,7 +243,7 @@ main {
 }
 
 main > * + * {
-  margin-block-start: var(--space-xl);
+  margin-block-start: var(--space-2xl);
 }
 
 .measure {
@@ -872,4 +890,544 @@ main > * + * {
     flex: 1 1 100%;
     order: 3;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Page flow: browser-native cross-document view transitions. No JavaScript;
+   browsers without support navigate normally. The header holds still while
+   the page underneath cross-fades, and project titles morph from list rows
+   into their detail pages (view-transition-name set per project).
+--------------------------------------------------------------------------- */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease);
+}
+
+::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Sections ease in as they reach the viewport. Scroll-driven, CSS only, and
+   skipped entirely where unsupported or when motion is reduced, so content is
+   never hidden by default. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero: status line, calls to action.
+--------------------------------------------------------------------------- */
+
+.hero {
+  padding-block: var(--space-l) 0;
+}
+
+.hero .kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-dot {
+    animation: pulse 2.4s var(--ease) infinite;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent);
+  }
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-s);
+  margin-block-start: var(--space-l);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 0.7rem 1.15rem;
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.button-primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--text));
+  color: var(--accent-ink);
+}
+
+.cta-terminal {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-inline-start: var(--space-2xs);
+  transition: color var(--dur) var(--ease);
+}
+
+.cta-terminal:hover {
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------------------
+   Proof strip: four figures, serif numerals over mono captions.
+--------------------------------------------------------------------------- */
+
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border-block: 1px solid var(--line);
+}
+
+.proof-grid > div {
+  padding: var(--space-m) var(--space-m) var(--space-m) 0;
+}
+
+.proof-grid > div + div {
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: var(--space-m);
+}
+
+.proof-grid dt {
+  font-family: var(--font-serif);
+  font-size: var(--step-4);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.proof-grid dd {
+  margin: var(--space-xs) 0 0;
+  font-size: var(--step--1);
+  line-height: 1.45;
+  color: var(--text-muted);
+  max-width: 15rem;
+}
+
+@media (max-width: 860px) {
+  .proof-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proof-grid > div:nth-child(3) {
+    border-inline-start: none;
+    padding-inline-start: 0;
+  }
+
+  .proof-grid > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Section heads: numbered, so the page reads as one sequence.
+--------------------------------------------------------------------------- */
+
+.section-num {
+  color: var(--accent);
+  margin-inline-end: var(--space-s);
+}
+
+.section-head a {
+  transition: color var(--dur) var(--ease);
+}
+
+.section-head a span {
+  display: inline-block;
+  transition: transform var(--dur) var(--ease);
+}
+
+.section-head a:hover span {
+  transform: translateX(3px);
+}
+
+/* ---------------------------------------------------------------------------
+   Lately: dated one-liners.
+--------------------------------------------------------------------------- */
+
+.lately-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lately-list li {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: var(--space-m);
+  align-items: baseline;
+  padding-block: var(--space-s);
+  border-bottom: 1px solid var(--line);
+}
+
+.lately-list .when {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.lately-list .what {
+  max-width: 44rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Project rows: proof line, arrow, a hover that moves.
+--------------------------------------------------------------------------- */
+
+.project-row a {
+  position: relative;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.project-row .highlight {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--accent);
+  margin: var(--space-2xs) 0 0;
+  letter-spacing: 0.02em;
+}
+
+.project-row .meta {
+  position: relative;
+}
+
+.project-row .arrow {
+  position: absolute;
+  left: calc(100% + 0.5rem);
+  display: inline-block;
+  color: var(--accent);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.project-row a:hover .arrow,
+.project-row a:focus-visible .arrow {
+  opacity: 1;
+  transform: none;
+}
+
+.project-row .title {
+  transition: color var(--dur) var(--ease);
+}
+
+@media (max-width: 640px) {
+  .project-row .arrow {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Timeline: dates in a left rail, used on home and About.
+--------------------------------------------------------------------------- */
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline > li {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: var(--space-m);
+  padding-block: var(--space-m);
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline .when {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  padding-top: 0.35rem;
+}
+
+.timeline h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: var(--step-2);
+  line-height: 1.2;
+  margin: 0 0 var(--space-2xs);
+}
+
+.timeline p {
+  color: var(--text-muted);
+  margin: 0;
+  max-width: 42rem;
+}
+
+.timeline ul {
+  margin: var(--space-s) 0 0;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+  max-width: 44rem;
+}
+
+.timeline ul li + li {
+  margin-block-start: var(--space-2xs);
+}
+
+.timeline ul li::marker {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .timeline > li,
+  .lately-list li {
+    grid-template-columns: 1fr;
+    gap: var(--space-3xs);
+  }
+
+  .timeline .when {
+    padding-top: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Contributions as an aligned grid: repo, title, month.
+--------------------------------------------------------------------------- */
+
+.contrib-list a {
+  display: grid;
+  grid-template-columns: 13rem 1fr auto;
+  gap: var(--space-3xs) var(--space-m);
+  padding-block: var(--space-xs);
+}
+
+.contrib-list .what {
+  min-width: 0;
+  transition: color var(--dur) var(--ease);
+}
+
+.contrib-list .when {
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .contrib-list a {
+    grid-template-columns: 1fr auto;
+  }
+
+  .contrib-list .what {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Page intros and project detail navigation.
+--------------------------------------------------------------------------- */
+
+.page-intro {
+  max-width: 40rem;
+  color: var(--text-muted);
+  font-size: var(--step-1);
+  line-height: 1.5;
+  margin: var(--space-s) 0 0;
+}
+
+.back-link {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  text-decoration: none;
+  display: inline-block;
+  margin-block-end: var(--space-m);
+  transition: color var(--dur) var(--ease);
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.project-highlight {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--accent);
+  margin: var(--space-s) 0 0;
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-m);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-m);
+}
+
+.pager a {
+  text-decoration: none;
+  display: block;
+}
+
+.pager .label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pager .name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: var(--step-2);
+  margin-top: var(--space-3xs);
+  transition: color var(--dur) var(--ease);
+}
+
+.pager a:hover .name {
+  color: var(--accent);
+}
+
+.pager .next {
+  text-align: right;
+  grid-column: 2;
+}
+
+/* Shared: anchors land below the sticky header. */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+.section-note {
+  color: var(--text-muted);
+  margin: var(--space-s) 0 0;
+  max-width: 40rem;
+}
+
+/* Project detail rhythm: header, facts, image, prose read as one column. */
+article > * + * {
+  margin-block-start: var(--space-l);
+}
+
+article > .back-link + header {
+  margin-block-start: 0;
+}
+
+/* About: grouped tools. */
+.stack-grid {
+  margin: 0;
+}
+
+.stack-grid > div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: var(--space-m);
+  align-items: baseline;
+  padding-block: var(--space-s);
+  border-bottom: 1px solid var(--line);
+}
+
+.stack-grid dt {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.stack-grid dd {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .stack-grid > div,
+  .pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pager .next {
+    grid-column: 1;
+    text-align: left;
+  }
+}
+
+.section-head {
+  flex-wrap: wrap;
+  row-gap: var(--space-3xs);
+}
+
+.section-head h2,
+.section-head > a,
+.section-head .count {
+  white-space: nowrap;
 }

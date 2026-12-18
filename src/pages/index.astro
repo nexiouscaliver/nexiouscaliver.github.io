@@ -3,41 +3,122 @@ import Layout from '../layouts/Layout.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import { getCollection } from 'astro:content';
 import { getSite, href } from '../site';
+import { contributions } from '../data/showcase';
 
 const SITE = await getSite();
 const projects = (await getCollection('projects'))
   .filter((project) => !project.data.draft)
   .sort((a, b) => a.data.order - b.data.order);
-const selected = projects.slice(0, 3);
+const selected = projects.slice(0, 4);
+const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const merged = contributions.merged;
+
+// Now: what I am working on, newest first. Update monthly.
+const now = [
+  { when: 'Dec 2026', what: 'Shipped CC-on-Slack, so I can drive my coding-agent sessions from my phone. Ten releases in two days.' },
+  { when: 'Dec 2026', what: 'AgentScope merged my fix for orphan tool calls that broke resumed sessions.' },
+  { when: 'Oct 2026', what: 'VoxBar reached v1.6.9, its 27th release: on-device dictation for macOS.' },
+];
+
+const span = (start: string, end: string | null) => {
+  const fmt = (v: string) => {
+    const [y, m] = v.split('-');
+    const month = new Date(Number(y), Number(m) - 1).toLocaleString('en-US', { month: 'short' });
+    return `${month} ${y}`;
+  };
+  return `${fmt(start)} to ${end ? fmt(end) : 'now'}`;
+};
 ---
 
 <Layout
   title={`${SITE.name}, ${SITE.role}`}
-  description="Shahil Kadia builds AI systems that hold up in production: retrieval, LLM serving, agent pipelines, and the platform underneath them. Selected work, background, and contact."
+  description="Shahil Kadia builds AI systems that hold up in production: retrieval, LLM serving, agent pipelines, security for AI-written code, and the AWS platform underneath them."
 >
   <section class="hero">
     <p class="kicker">{SITE.role}</p>
-    <h1>Systems that hold up when the failure modes matter.</h1>
-    <p class="lede">
-      I design, build, and operate AI systems end to end: retrieval over
-      pgvector, LLM serving on GPU fleets, agent pipelines, and the platform
-      work that keeps them honest. AI System Architect at RegenAI; before that,
-      an AI Developer Intern there for a year and a half.
-    </p>
-    <p class="hero-terminal">
-      <a href={href('/terminal/')}>&gt;_ there's a terminal, if you'd rather type</a>
-    </p>
+    <h1>I'm Shahil. I build AI systems, and the platforms they run on.</h1>
+    <div class="lede">
+      <p>
+        I joined RegenAI as an intern in January 2025, in the third year of my
+        computer science degree, and today I'm the AI System Architect there,
+        working remotely from Surat. Most days that means making the code our AI
+        writes safe to ship and keeping our AWS infrastructure and CI
+        honest.
+      </p>
+      <p>
+        Outside work I build tools I want to use myself: a dictation app that
+        never sends my voice anywhere, and agent tooling that checks its own
+        work before it tells me it's done.
+      </p>
+    </div>
+    <div class="cta-row">
+      <a class="button button-primary" href={href('/projects/')}>See the work</a>
+      <a class="button" href={href(SITE.resume)}>Resume (PDF)</a>
+      <a class="cta-terminal" href={href('/terminal/')}>&gt;_ or use the terminal</a>
+    </div>
   </section>
 
-  <section aria-labelledby="selected-work">
+  <section class="reveal" aria-labelledby="now">
+    <div class="section-head">
+      <h2 id="now">Now</h2>
+          </div>
+    <ul class="lately-list">
+      {
+        now.map((item) => (
+          <li>
+            <span class="when">{item.when}</span>
+            <span class="what">{item.what}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="reveal" aria-labelledby="selected-work">
     <div class="section-head">
       <h2 id="selected-work">Selected work</h2>
-      <a href={href('/projects/')}>All projects</a>
+      <a href={href('/projects/')}>All projects <span aria-hidden="true">&rarr;</span></a>
     </div>
     <ul class="project-list">
+      {selected.map((project) => <ProjectRow project={project} />)}
+    </ul>
+  </section>
+
+  <section class="reveal" aria-labelledby="experience">
+    <div class="section-head">
+      <h2 id="experience">Experience</h2>
+      <a href={href('/about/')}>Full background <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <ol class="timeline">
       {
-        selected.map((project, i) => (
-          <ProjectRow project={project} index={i + 1} />
+        experience.map((job) => (
+          <li>
+            <span class="when">{span(job.data.start, job.data.end)}</span>
+            <div>
+              <h3>{job.data.role}, {job.data.org}</h3>
+              <p>{job.data.summary}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="reveal" aria-labelledby="open-source">
+    <div class="section-head">
+      <h2 id="open-source">Merged upstream</h2>
+      <a href={href('/projects/#open-source')}>Open pull requests <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <ul class="contrib-list">
+      {
+        merged.map((pr) => (
+          <li>
+            <a href={pr.url}>
+              <span class="repo">{pr.repo}</span>
+              <span class="what">{pr.title}</span>
+              <span class="when">{pr.when}</span>
+            </a>
+          </li>
         ))
       }
     </ul>

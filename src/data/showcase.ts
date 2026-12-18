@@ -24,6 +24,13 @@ export interface ShowcaseEntry {
 export const showcase: Record<ShowcaseCategory, ShowcaseEntry[]> = {
   flagship: [
     {
+      name: 'CC-on-Slack',
+      description:
+        'Drive Claude Code sessions from a Slack DM: each message wakes only the session it is addressed to and the answer comes back in the thread. Socket Mode, no polling, no dependencies.',
+      tags: ['TypeScript', 'Slack'],
+      link: 'https://github.com/nexiouscaliver/CC-on-Slack',
+    },
+    {
       name: 'VoxBar',
       description:
         'Privacy-first dictation for macOS: on-device speech recognition, a local LLM that cleans up the transcript, and a phone companion. Rust and Tauri.',
@@ -92,13 +99,6 @@ export const showcase: Record<ShowcaseCategory, ShowcaseEntry[]> = {
   ],
 
   tooling: [
-    {
-      name: 'CC-on-Slack',
-      description:
-        'Drive Claude Code sessions from a Slack DM: each message wakes only the session it is addressed to and the answer comes back in the thread. Socket Mode, no polling, no dependencies.',
-      tags: ['TypeScript', 'Slack'],
-      link: 'https://github.com/nexiouscaliver/CC-on-Slack',
-    },
     {
       name: 'basic-memory-consolidation',
       description:

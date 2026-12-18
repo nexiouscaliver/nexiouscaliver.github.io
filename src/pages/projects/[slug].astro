@@ -2,16 +2,25 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
-import { getSite } from '../../site';
+import { getSite, href } from '../../site';
 
 export async function getStaticPaths() {
-  const projects = (await getCollection('projects')).filter((project) => !project.data.draft);
-  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+  const projects = (await getCollection('projects'))
+    .filter((project) => !project.data.draft)
+    .sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prev: i > 0 ? projects[i - 1] : null,
+      next: i < projects.length - 1 ? projects[i + 1] : null,
+    },
+  }));
 }
 
-const { project } = Astro.props;
+const { project, prev, next } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, role, year, status, stack, repo, live, hero, gallery } = project.data;
+const { title, summary, highlight, role, year, status, stack, repo, live, hero, gallery } = project.data;
 const SITE = await getSite();
 ---
 
@@ -21,19 +30,18 @@ const SITE = await getSite();
   ogType="article"
 >
   <article>
+    <a class="back-link" href={href('/projects/')}>&larr; All projects</a>
     <header>
       <p class="kicker">{year} &middot; {status}</p>
-      <h1 class="page-title">{title}</h1>
+      <h1 class="page-title" style={`view-transition-name: project-${project.id}`}>{title}</h1>
+      <p class="page-intro">{summary}</p>
+      {highlight && <p class="project-highlight">{highlight}</p>}
     </header>
 
     <dl class="meta-grid">
       <div>
         <dt>Role</dt>
         <dd>{role}</dd>
-      </div>
-      <div>
-        <dt>Year</dt>
-        <dd>{year}</dd>
       </div>
       <div>
         <dt>Stack</dt>
@@ -86,4 +94,23 @@ const SITE = await getSite();
       )
     }
   </article>
+
+  <nav class="pager" aria-label="More projects">
+    {
+      prev && (
+        <a class="prev" href={href(`/projects/${prev.id}/`)}>
+          <span class="label">&larr; Previous</span>
+          <span class="name">{prev.data.title}</span>
+        </a>
+      )
+    }
+    {
+      next && (
+        <a class="next" href={href(`/projects/${next.id}/`)}>
+          <span class="label">Next &rarr;</span>
+          <span class="name">{next.data.title}</span>
+        </a>
+      )
+    }
+  </nav>
 </Layout>

@@ -9,6 +9,8 @@ const projects = defineCollection({
       title: z.string(),
       // One-line standfirst used on cards and meta description fallback.
       summary: z.string(),
+      // Short proof line (numbers, versions) shown under the summary on rows.
+      highlight: z.string().optional(),
       role: z.string(),
       year: z.string(),
       status: z.enum(['live', 'archived']),

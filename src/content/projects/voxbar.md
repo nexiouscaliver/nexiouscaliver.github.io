@@ -3,6 +3,7 @@ title: VoxBar
 summary: >-
   Privacy-first dictation for macOS: on-device speech recognition, a local LLM
   that cleans up the transcript, and a phone companion. Rust and Tauri.
+highlight: "v1.6.9 · 27 releases · on-device speech and LLM"
 role: Sole engineer
 year: "2026"
 status: live

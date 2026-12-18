@@ -3,6 +3,7 @@ title: mission-control
 summary: >-
   A controller for long-running agent engineering programs: waves and lanes,
   verification against machine records, and honest blocked states.
+highlight: "14 releases in 3 weeks · 51 of 51 holdout agreement"
 role: Author
 year: "2026"
 status: live

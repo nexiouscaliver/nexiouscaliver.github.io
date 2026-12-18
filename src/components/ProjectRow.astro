@@ -1,20 +1,26 @@
 ---
+import { href } from '../site';
+
 interface Props {
   project: any;
   index?: number;
 }
 
 const { project, index } = Astro.props;
-const { title, summary, year, stack } = project.data;
+const { title, summary, highlight, year, stack } = project.data;
 ---
 
 <li class="project-row">
-  <a href={`/projects/${project.id}/`}>
+  <a href={href(`/projects/${project.id}/`)}>
     {index !== undefined && <span class="index" aria-hidden="true">{String(index).padStart(2, '0')}</span>}
     <div>
-      <h3 class="title">{title}</h3>
+      <h3 class="title" style={`view-transition-name: project-${project.id}`}>{title}</h3>
       <p class="summary">{summary}</p>
+      {highlight && <p class="highlight">{highlight}</p>}
     </div>
-    <span class="meta">{year}{stack.length > 0 && ` \u00b7 ${stack[0]}`}</span>
+    <span class="meta">
+      {year}{stack.length > 0 && ` · ${stack[0]}`}
+      <span class="arrow" aria-hidden="true">&rarr;</span>
+    </span>
   </a>
 </li>
