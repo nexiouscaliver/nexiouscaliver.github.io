@@ -8,7 +8,7 @@ role: Sole engineer
 year: "2026"
 status: live
 stack: [Rust, Tauri, GGUF]
-order: 1
+order: 2
 repo: https://github.com/nexiouscaliver/voxbar
 hero: images/voxbar-local-ready.png
 gallery: [images/voxbar-providers.png, images/voxbar-ja-ready.png]

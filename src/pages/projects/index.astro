@@ -27,14 +27,14 @@ const groups = [
     <p class="kicker">Work</p>
     <h1 class="page-title">Projects</h1>
     <p class="page-intro">
-      Five write-ups first, then the rest of the public record, then the fixes
-      I sent upstream when the fix belonged there.
+      The things I would most like to talk about come first, then the rest of
+      the public record, then the fixes I sent upstream.
     </p>
   </header>
   <ul class="project-list">
     {
-      projects.map((project, i) => (
-        <ProjectRow project={project} index={i + 1} />
+      projects.map((project) => (
+        <ProjectRow project={project} />
       ))
     }
   </ul>

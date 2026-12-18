@@ -8,7 +8,8 @@ role: Coursework project, later a core operations tool
 year: "2024"
 status: archived
 stack: [Flask, PostgreSQL, JavaScript]
-order: 5
+order: 9
+draft: true
 ---
 
 Built in my third year at Amity University Mumbai as a coursework project,

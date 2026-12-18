@@ -8,7 +8,7 @@ role: Author
 year: "2026"
 status: live
 stack: [Python]
-order: 2
+order: 3
 repo: https://github.com/nexiouscaliver/mission-control
 ---
 

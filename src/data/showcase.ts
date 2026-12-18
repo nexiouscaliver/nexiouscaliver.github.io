@@ -24,6 +24,20 @@ export interface ShowcaseEntry {
 export const showcase: Record<ShowcaseCategory, ShowcaseEntry[]> = {
   flagship: [
     {
+      name: 'AgenticOS',
+      description:
+        'Self-hosted multi-agent research platform on the Agno framework: eight specialized agents, team workflows, RAG knowledge bases, FastAPI backend, PostgreSQL vector store.',
+      tags: ['Python', 'FastAPI', 'Docker', 'PostgreSQL'],
+      link: 'https://github.com/nexiouscaliver/AgenticOS',
+    },
+    {
+      name: 'basic-memory-consolidation',
+      description:
+        'Scheduled read-only pipeline that turns coding-agent session transcripts into reviewed notes in a knowledge vault. Extraction cannot write, a person approves every note, and 86 tests guard the boundary.',
+      tags: ['Python', 'agents'],
+      link: 'https://github.com/nexiouscaliver/basic-memory-consolidation',
+    },
+    {
       name: 'CC-on-Slack',
       description:
         'Drive Claude Code sessions from a Slack DM: each message wakes only the session it is addressed to and the answer comes back in the thread. Socket Mode, no polling, no dependencies.',
@@ -62,13 +76,6 @@ export const showcase: Record<ShowcaseCategory, ShowcaseEntry[]> = {
       link: 'https://github.com/nexiouscaliver/DevTrack',
     },
     {
-      name: 'AgenticOS',
-      description:
-        'Self-hosted multi-agent research platform on the Agno framework: eight specialized agents, team workflows, RAG knowledge bases, FastAPI backend, PostgreSQL vector store.',
-      tags: ['Python', 'FastAPI', 'Docker', 'PostgreSQL'],
-      link: 'https://github.com/nexiouscaliver/AgenticOS',
-    },
-    {
       name: 'Prism-DB',
       description:
         'Natural-language analytics layer for SQL databases: plain-English questions become SQL, charts, and reports. Flask backend, Next.js frontend, JWT auth.',
@@ -96,16 +103,16 @@ export const showcase: Record<ShowcaseCategory, ShowcaseEntry[]> = {
       tags: ['Python', 'Firebase', 'React'],
       link: 'https://github.com/nexiouscaliver/parentapp-api',
     },
+    {
+      name: 'AmiScheduler',
+      description:
+        'University venue booking built during my degree and adopted by the university: 15 halls, 35+ faculty a day, 200+ bookings a month, approvals that route themselves.',
+      tags: ['Flask', 'PostgreSQL', 'JavaScript'],
+      link: 'https://github.com/nexiouscaliver/amity-booking-portal',
+    },
   ],
 
   tooling: [
-    {
-      name: 'basic-memory-consolidation',
-      description:
-        'Scheduled read-only pipeline that turns coding-agent session transcripts into reviewed notes in a knowledge vault. Extraction cannot write, a person approves every note, and 86 tests guard the boundary.',
-      tags: ['Python', 'agents'],
-      link: 'https://github.com/nexiouscaliver/basic-memory-consolidation',
-    },
     {
       name: 'tugline',
       description:

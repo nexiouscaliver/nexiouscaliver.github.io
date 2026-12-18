@@ -8,7 +8,7 @@ role: Author
 year: "2026"
 status: live
 stack: [TypeScript, Slack]
-order: 4
+order: 5
 repo: https://github.com/nexiouscaliver/CC-on-Slack
 ---
 

@@ -353,7 +353,7 @@ main > * + * {
 
 .project-row a {
   display: grid;
-  grid-template-columns: 3.5rem 1fr auto;
+  grid-template-columns: 1fr auto;
   gap: var(--space-s) var(--space-m);
   align-items: baseline;
   padding-block: var(--space-m);
@@ -947,42 +947,14 @@ main > * + * {
 }
 
 /* ---------------------------------------------------------------------------
-   Hero: status line, calls to action.
+   Hero: two-paragraph lede, calls to action.
 --------------------------------------------------------------------------- */
 
 .hero {
   padding-block: var(--space-l) 0;
 }
 
-.hero .kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2xs);
-}
 
-.status-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .status-dot {
-    animation: pulse 2.4s var(--ease) infinite;
-  }
-}
-
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent);
-  }
-}
 
 .cta-row {
   display: flex;
@@ -1045,64 +1017,8 @@ main > * + * {
 }
 
 /* ---------------------------------------------------------------------------
-   Proof strip: four figures, serif numerals over mono captions.
+   Section heads: link arrows nudge on hover.
 --------------------------------------------------------------------------- */
-
-.proof-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0;
-  border-block: 1px solid var(--line);
-}
-
-.proof-grid > div {
-  padding: var(--space-m) var(--space-m) var(--space-m) 0;
-}
-
-.proof-grid > div + div {
-  border-inline-start: 1px solid var(--line);
-  padding-inline-start: var(--space-m);
-}
-
-.proof-grid dt {
-  font-family: var(--font-serif);
-  font-size: var(--step-4);
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.proof-grid dd {
-  margin: var(--space-xs) 0 0;
-  font-size: var(--step--1);
-  line-height: 1.45;
-  color: var(--text-muted);
-  max-width: 15rem;
-}
-
-@media (max-width: 860px) {
-  .proof-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .proof-grid > div:nth-child(3) {
-    border-inline-start: none;
-    padding-inline-start: 0;
-  }
-
-  .proof-grid > div:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Section heads: numbered, so the page reads as one sequence.
---------------------------------------------------------------------------- */
-
-.section-num {
-  color: var(--accent);
-  margin-inline-end: var(--space-s);
-}
 
 .section-head a {
   transition: color var(--dur) var(--ease);
@@ -1430,4 +1346,12 @@ article > .back-link + header {
 .section-head > a,
 .section-head .count {
   white-space: nowrap;
+}
+
+.hero .lede p {
+  margin: 0;
+}
+
+.hero .lede p + p {
+  margin-block-start: var(--space-s);
 }
