@@ -156,8 +156,8 @@ const files: TermFile[] = [
       { t: 'server so agents work through a typed interface instead of hand-written rest.' },
       { t: 'three review agents, process, architecture, security, each in an isolated' },
       { t: 'worktree, behind a fail-closed merge gate: approvals pinned to a commit, no' },
-      { t: 'unresolved threads, counted against the exact head checked. at regenai it' },
-      { t: 'holds median review turnaround at 26 minutes. 19 releases. repo: github.com/nexiouscaliver/OmniForge' },
+      { t: 'unresolved threads, counted against the exact head checked. runs in' },
+      { t: 'production on a commercial codebase. 19 releases. repo: github.com/nexiouscaliver/OmniForge' },
     ],
   },
   {

@@ -10,31 +10,25 @@ summary: >-
   team ships through.
 highlights:
   - >-
-    Led security hardening of AI-generated code. An internal review traced five
-    remote-code-execution paths, and a context-aware escaper at every sink
-    closed all of them, verified against 541 attack payloads and fuzzing before
-    release.
+    Hardened AI-generated code paths with context-aware output escaping at
+    every sink, validated by payload matrices and fuzzing before production.
   - >-
-    Made LLM tool arguments untrusted by design: server-pinned identity, human
-    approval for writes, and per-run budgets. Along the way a 63-second regex
-    check in the prompt-injection filters dropped to nine milliseconds. The
-    whole change passed 41,043 tests with zero regressions.
+    Treated LLM tool arguments as untrusted input: server-pinned identity,
+    human approval for writes, per-run budgets, and prompt-injection defenses.
   - >-
     Built production AWS infrastructure for a new product as code with
-    OpenTofu, ECS Fargate, RDS, and WAF. Twelve k6 load runs sized it, and the
-    results moved it to Graviton at a 44 percent lower vCPU price.
+    OpenTofu, ECS Fargate, RDS, and WAF, sized with k6 load tests and moved to
+    Graviton on measured cost data.
   - >-
-    Cut CI p90 queue wait from 4.75 to 7 hours down to under 20 minutes across
-    7,840 jobs a week, by bringing up a Debian runner server split into four
-    systemd lanes, moving to merged-results pipelines, and building a small Go
-    console that explains why each job is waiting.
+    Cut CI queue waits from hours to minutes by bringing up a Debian runner
+    server split into systemd lanes, moving to merged-results pipelines, and
+    building a small Go console that explains why each job is waiting.
   - >-
     Designed disaster recovery as code with Multi-AZ, a cross-region replica,
-    and split-brain fencing. The replica passed a 168-of-168-hour soak with
-    zero breaches.
+    backups, and split-brain fencing, validated with a week-long soak.
   - >-
-    Moved the production web application firewall to block mode after
-    classifying 462,901 requests, with a one-step rollback ready, and cut
-    CloudWatch metric series about 94 percent and alarm cost about 72x.
+    Moved the production web application firewall from count to block with a
+    rollback ready, and cut observability metric volume by an order of
+    magnitude without losing coverage.
 order: 1
 ---
