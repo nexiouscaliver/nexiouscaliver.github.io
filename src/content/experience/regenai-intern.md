@@ -26,7 +26,8 @@ highlights:
     reasoning is worth running.
   - >-
     Ended a recurring WebSocket outage by moving authentication into RFC 6455
-    subprotocol bearer tokens with a backend-first rollout.
+    subprotocol bearer tokens with a backend-first rollout, which also cleared
+    the way for WAF block mode.
   - >-
     Built a GitHub App verification ladder so an AI-opened pull request reaches
     production only after it has built green: draft, verify, then promote or

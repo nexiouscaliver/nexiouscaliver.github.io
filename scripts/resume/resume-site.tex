@@ -61,18 +61,18 @@ Python and TypeScript.
 
 {\bfseries AI System Architect (Consultant)} \dates{Aug 2026 - Present}
 \begin{itemize}
-  \item Hardened a multi-tenant AI SaaS against unsafe AI-generated code with context-aware output
-  escaping at every sink, validated by payload matrices and fuzzing before it went to production.
-  \item Made LLM tool arguments untrusted input: server-pinned identity, human approval for writes,
-  per-run budgets, and prompt-injection defenses, proven by a full regression campaign.
+  \item Led security hardening of AI-generated code: an internal review traced 5 remote code execution
+  (RCE) paths, and a context-aware escaper closed all of them, verified with 541 payloads and fuzzing.
+  \item Made LLM tool arguments untrusted by design (server-pinned identity, human approval for writes,
+  per-run budgets) and cut a 63s regex check to 9 ms. 41,043 tests, zero regressions.
   \item Built production AWS infrastructure for a new product as code (OpenTofu, ECS Fargate, RDS, WAF),
-  sized with k6 load tests and moved to Graviton (ARM64) on measured cost data.
-  \item Cut CI queue waits from hours to minutes: brought up a Debian runner server split into systemd
-  lanes, moved to merged-results pipelines, and built a Go console that explains every wait.
-  \item Designed disaster recovery (DR) as code with Multi-AZ, a cross-region replica, backups, and
-  split-brain fencing, then validated it with a week-long soak test.
-  \item Moved the production web application firewall (WAF) from count to block with a pre-built
-  rollback, and cut observability metric volume by an order of magnitude with no coverage loss.
+  sized with 12 k6 load runs, then moved it to Graviton (ARM64) at a 44\% lower vCPU price.
+  \item Cut CI p90 queue wait from 4.75-7 hours to under 20 minutes across 7,840 jobs a week: brought up a
+  Debian runner server split into 4 systemd lanes, merged-results pipelines, a Go console for every wait.
+  \item Designed disaster recovery (DR) as code with Multi-AZ, a cross-region replica, and split-brain
+  fencing. The replica passed a 168/168-hour soak with zero breaches and 92s lag.
+  \item Moved the production web application firewall (WAF) to block mode after classifying
+  \textbf{462,901} requests, rollback ready. Cut CloudWatch series \textbf{\tld{}94\%} and alarm cost \textbf{\tld{}72x}.
 \end{itemize}
 
 \medskip
@@ -81,7 +81,7 @@ Python and TypeScript.
   \item Built a bilingual Arabic-English RAG stack for a public-sector client: pgvector hybrid search,
   semantic chunking, per-tenant vector tables, and cross-lingual re-querying for document QA.
   \item Ended a recurring WebSocket outage by moving authentication into RFC 6455 subprotocol bearer
-  tokens with a backend-first rollout.
+  tokens with a backend-first rollout, which also cleared the way for WAF block mode.
   \item Created a GitHub App verification ladder for AI-opened pull requests (draft, verify, then
   promote or discard, infra vs code faults classified), so a PR reaching production has already
   built green.
@@ -122,8 +122,8 @@ Python and TypeScript.
   \item Put three review agents with non-overlapping lenses (process, architecture, security) in
   isolated worktrees behind a fail-closed merge gate: no unpinned approvals, no unresolved
   threads, approval bound to the checked head commit.
-  \item Runs in production for merge-request review on a commercial codebase, approving only the
-  exact head commit it checked.
+  \item In production at RegenAI, holding median code-review turnaround at 26 minutes across a
+  7-wave campaign.
 \end{itemize}
 
 \bigskip
@@ -187,7 +187,7 @@ dashboard sizing.
   services and hardening, Nginx, SSL/TLS, SSH, self-hosted CI runner fleet (Linux, macOS, Windows WSL),
   GPU server operations
   \item \textbf{Security \& Observability:} AppSec (SSRF / XSS / RCE), prompt-injection defense, SOC 2 readiness
-  (SAST, dependency scans), Sentry (self-hosted), Langfuse tracing, OpenTelemetry / Prometheus, pytest
+  (SAST, dependency scans), Sentry (self-hosted), Langfuse tracing, OpenTelemetry / Prometheus, pytest at 41k scale
 \end{itemize}
 
 % --- Education -------------------------------------------------------------------

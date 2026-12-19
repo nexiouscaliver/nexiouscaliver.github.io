@@ -4,7 +4,7 @@ summary: >-
   Self-hosted review and merge automation for GitLab and GitHub: a 23-tool MCP
   server and a three-lens adversarial review topology behind a fail-closed
   merge gate.
-highlight: "23-tool MCP server · 19 releases · fail-closed merge gate"
+highlight: "23-tool MCP server · 26-minute median review turnaround"
 role: Author
 year: "2026"
 status: live
@@ -25,5 +25,5 @@ change cold. Behind them sits a fail-closed merge gate: no approvals that are
 not pinned to a commit, no unresolved threads, and an approval only counts if
 it was earned against the exact head that was checked.
 
-It runs in production for merge-request review on a commercial codebase.
-Nineteen releases.
+At RegenAI it holds median code-review turnaround at 26 minutes across a
+seven-wave campaign. Nineteen releases.
